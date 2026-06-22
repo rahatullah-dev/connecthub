@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConnectHub — Feed</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">🌐 ConnectHub</div>
+
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search ConnectHub..." />
+    </div>
+
+    <div class="nav-links">
+      <a href="feed.html" class="nav-link active">🏠 Feed</a>
+      <a href="friends.html" class="nav-link">👥 Friends</a>
+      <a href="notifications.html" class="nav-link">🔔 Alerts</a>
+      <a href="profile.html" class="nav-link">👤 Profile</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-btn" onclick="window.location.href='notifications.html'" title="Notifications">
+        🔔
+        <span class="badge" id="notif-badge" style="display:none">0</span>
+      </button>
+      <img class="nav-avatar" id="nav-avatar" src="" alt="Me" onclick="window.location.href='profile.html'" />
+      <button class="nav-btn" id="logout-btn" title="Logout">🚪</button>
+    </div>
+  </nav>
+
+  <!-- PAGE LAYOUT -->
+  <div class="page-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar-left">
+      <div class="card">
+        <div style="text-align:center; padding-bottom:12px; border-bottom:1px solid var(--border); margin-bottom:12px">
+          <img class="avatar avatar-md" id="nav-avatar-side" src="" alt="Me" style="margin:0 auto 8px">
+          <div class="fw-600" id="nav-name">Loading...</div>
+        </div>
+        <ul class="sidebar-menu">
+          <li><a href="feed.html" class="active">🏠 &nbsp;News Feed</a></li>
+          <li><a href="friends.html">👥 &nbsp;Friends</a></li>
+          <li><a href="notifications.html">🔔 &nbsp;Notifications</a></li>
+          <li><a href="profile.html">👤 &nbsp;My Profile</a></li>
+          <li><button id="logout-btn-side">🚪 &nbsp;Logout</button></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- MAIN FEED -->
+    <main>
+
+      <!-- Stories -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-title">Stories</div>
+        <div class="stories-bar" id="stories-bar"></div>
+      </div>
+
+      <!-- Create Post -->
+      <div class="card" style="margin-bottom:16px">
+        <div style="display:flex; gap:12px; align-items:flex-start">
+          <img class="avatar avatar-sm" id="create-post-avatar" src="" alt="Me">
+          <div style="flex:1">
+            <textarea class="form-control" id="post-textarea" rows="3" placeholder="What's on your mind? (Ctrl+Enter to post)"></textarea>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; margin-top:10px">
+          <button class="btn btn-primary" id="post-submit-btn">Share Post 🚀</button>
+        </div>
+      </div>
+
+      <!-- Posts Feed -->
+      <div id="feed-posts">
+        <div class="empty-state">
+          <div class="empty-icon">📭</div>
+          <p>Loading feed...</p>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="sidebar-right">
+      <div class="card">
+        <div class="card-title">👥 People You May Know</div>
+        <div id="suggestions-list">
+          <p class="text-2 text-sm">Loading suggestions...</p>
+        </div>
+        <a href="friends.html" class="btn btn-ghost btn-full btn-sm mt-16">See All →</a>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">📊 Your Stats</div>
+        <div id="user-stats" style="display:flex; flex-direction:column; gap:8px">
+          <div style="display:flex; justify-content:space-between">
+            <span class="text-2">Posts</span>
+            <span class="fw-600" id="stat-posts">0</span>
+          </div>
+          <div style="display:flex; justify-content:space-between">
+            <span class="text-2">Friends</span>
+            <span class="fw-600" id="stat-friends">0</span>
+          </div>
+          <div style="display:flex; justify-content:space-between">
+            <span class="text-2">Likes Received</span>
+            <span class="fw-600" id="stat-likes">0</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/feed.js"></script>
+  <script>
+    // Extra sidebar init
+    document.addEventListener('DOMContentLoaded', () => {
+      const session = Auth.getSession();
+      if (!session) return;
+
+      // Sync sidebar avatar
+      const sideAvatar = document.getElementById('nav-avatar-side');
+      const createAvatar = document.getElementById('create-post-avatar');
+      if (sideAvatar) sideAvatar.src = session.avatar;
+      if (createAvatar) createAvatar.src = session.avatar;
+
+      // Sidebar logout
+      const logoutSide = document.getElementById('logout-btn-side');
+      if (logoutSide) logoutSide.addEventListener('click', () => Auth.logout());
+
+      // Stats
+      const posts   = Feed.getPosts().filter(p => p.userId === session.id);
+      const friends = session.friends ? session.friends.length : 0;
+      const likes   = posts.reduce((sum, p) => sum + p.likes.length, 0);
+      document.getElementById('stat-posts').textContent   = posts.length;
+      document.getElementById('stat-friends').textContent = friends;
+      document.getElementById('stat-likes').textContent   = likes;
+
+      // Suggestions
+      const allUsers = Auth.getUsers().filter(u => u.id !== session.id && !(session.friends||[]).includes(u.id));
+      const suggList = document.getElementById('suggestions-list');
+      if (allUsers.length === 0) {
+        suggList.innerHTML = '<p class="text-2 text-sm">No suggestions right now.</p>';
+      } else {
+        suggList.innerHTML = allUsers.slice(0, 4).map(u => `
+          <div class="friend-card">
+            <img class="avatar avatar-sm" src="${u.avatar}" alt="${u.name}" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(u.name)}&background=2f81f7&color=fff'">
+            <div class="info">
+              <div class="fname">${u.name}</div>
+              <div class="fmeta">@${u.username}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+    });
+  </script>
+
+</body>
+</html>

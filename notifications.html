@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConnectHub — Notifications</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">🌐 ConnectHub</div>
+    <div class="nav-links">
+      <a href="feed.html" class="nav-link">🏠 Feed</a>
+      <a href="friends.html" class="nav-link">👥 Friends</a>
+      <a href="notifications.html" class="nav-link active">🔔 Alerts</a>
+      <a href="profile.html" class="nav-link">👤 Profile</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn" id="logout-btn" title="Logout">🚪</button>
+    </div>
+  </nav>
+
+  <div class="page-layout single-col">
+    <main>
+      <div class="card">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px">
+          <div class="card-title" style="margin:0">🔔 Notifications</div>
+          <div style="display:flex; gap:8px">
+            <button class="btn btn-secondary btn-sm" id="mark-read-btn">✅ Mark all read</button>
+            <button class="btn btn-danger btn-sm" id="clear-all-btn">🗑 Clear all</button>
+          </div>
+        </div>
+        <div id="notif-list">
+          <p class="text-2 text-sm">Loading...</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+
+</body>
+</html>

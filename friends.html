@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConnectHub — Friends</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">🌐 ConnectHub</div>
+    <div class="nav-links">
+      <a href="feed.html" class="nav-link">🏠 Feed</a>
+      <a href="friends.html" class="nav-link active">👥 Friends</a>
+      <a href="notifications.html" class="nav-link">🔔 Alerts</a>
+      <a href="profile.html" class="nav-link">👤 Profile</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn" id="logout-btn" title="Logout">🚪</button>
+    </div>
+  </nav>
+
+  <div class="page-layout two-col">
+    <div>
+      <!-- Pending Requests -->
+      <div class="card">
+        <div class="card-title">📨 Pending Requests</div>
+        <div id="pending-requests">
+          <p class="text-2 text-sm">Loading...</p>
+        </div>
+      </div>
+
+      <!-- My Friends -->
+      <div class="card">
+        <div class="card-title">✅ My Friends</div>
+        <div id="my-friends">
+          <p class="text-2 text-sm">Loading...</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <!-- Suggestions -->
+      <div class="card">
+        <div class="card-title">👥 People You May Know</div>
+        <div id="suggestions">
+          <p class="text-2 text-sm">Loading...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/friends.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConnectHub — My Profile</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">🌐 ConnectHub</div>
+    <div class="nav-links">
+      <a href="feed.html" class="nav-link">🏠 Feed</a>
+      <a href="friends.html" class="nav-link">👥 Friends</a>
+      <a href="notifications.html" class="nav-link">🔔 Alerts</a>
+      <a href="profile.html" class="nav-link active">👤 Profile</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn" id="logout-btn" title="Logout">🚪</button>
+    </div>
+  </nav>
+
+  <div class="page-layout single-col">
+    <main>
+
+      <!-- Profile Card -->
+      <div class="card" style="padding:0; overflow:hidden">
+        <div class="profile-cover"></div>
+        <div class="profile-info-row">
+          <img class="avatar avatar-xl" id="profile-avatar" src="" alt="Avatar">
+          <div style="flex:1; padding-bottom:8px">
+            <div style="font-size:22px; font-weight:700" id="profile-name">Loading...</div>
+            <div class="text-2 text-sm" id="profile-username">@username</div>
+            <div style="margin-top:4px; font-size:14px" id="profile-bio">...</div>
+          </div>
+          <button class="btn btn-secondary" id="edit-profile-btn">✏️ Edit Profile</button>
+        </div>
+
+        <!-- Stats -->
+        <div class="profile-stats">
+          <div class="stat-item">
+            <div class="stat-num" id="stat-posts">0</div>
+            <div class="stat-label">Posts</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="stat-friends">0</div>
+            <div class="stat-label">Friends</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="stat-likes">0</div>
+            <div class="stat-label">Likes</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Edit Profile Form (hidden by default) -->
+      <div class="card hidden" id="edit-profile-form" style="margin-top:16px">
+        <div class="card-title">✏️ Edit Profile</div>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="edit-name" class="form-control" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Bio</label>
+          <textarea id="edit-bio" class="form-control" rows="3" placeholder="Write something about yourself..."></textarea>
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end">
+          <button class="btn btn-secondary" id="edit-cancel-btn">Cancel</button>
+          <button class="btn btn-primary" id="edit-save-btn">Save Changes</button>
+        </div>
+      </div>
+
+      <!-- User's Posts -->
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">📝 My Posts</div>
+        <div id="user-posts"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    // Feed.getPosts and Feed.deletePost needed by profile.js
+    const Feed = {
+      getPosts() { return JSON.parse(localStorage.getItem('ch_posts') || '[]'); },
+      deletePost(id) {
+        const posts = this.getPosts().filter(p => p.id !== id);
+        localStorage.setItem('ch_posts', JSON.stringify(posts));
+      }
+    };
+  </script>
+  <script src="js/profile.js"></script>
+
+</body>
+</html>
